@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIVA - Moda 2025</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* Barra de búsqueda */
+.search-box {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+#searchInput {
+    width: 60%;
+    padding: 12px;
+    border: 2px solid #111;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+    font-size: 16px;
+}
+#searchBtn {
+    padding: 12px 20px;
+    border: none;
+    background: #111;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 25px 25px 0;
+    font-size: 16px;
+}
+
+#search-results {
+    width: 80%;
+    margin: 20px auto;
+}
+.result-item {
+    background: #f3f3f3;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-container">   
+        <img src="Gemini_Generated_Image_9apv5b9apv5b9apv.png" alt="Logo NIVA" class="logo">
+        <h1>NIVA</h1>
+    </div>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="publicidad.html">Publicidad</a></li>
+            <li><a href="comentarios.html">Comentarios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="hombres.html">Hombres</a></li>
+            <li><a href="mujeres.html">Mujeres</a></li>
+            <li><a href="ninos.html">Niños</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- 🔍 BUSCADOR -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Buscar productos, categorías, ropa...">
+    <button id="searchBtn">Buscar</button>
+</div>
+
+<!-- RESULTADOS EN LA MISMA PÁGINA -->
+<div id="search-results"></div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Bienvenidos a NIVA</h1>
+        <p>Moda 2025 para expresar tu esencia y estilo.</p>
+    </div>
+</section>
+
+<!-- CARRUSEL -->
+<div class="carousel">
+    <button class="btn prev">&#10094;</button>
+    <div class="carousel-images">
+        <img src="Gemini_Generated_Image_9jqbz09jqbz09jqb.png">
+        <img src="Gemini_Generated_Image_5exwq95exwq95exw.png">
+        <img src="Gemini_Generated_Image_9apv5b9apv5b9apv.png">
+    </div>
+    <button class="btn next">&#10095;</button>
+</div>
+
+<!-- CHATBOT -->
+<button id="chatbot-toggle">💬</button>
+<div id="chatbot-container">
+    <div id="chatbot-header">Chat NIVA</div>
+    <div id="chatbot-body"></div>
+    <div id="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Escribe tu mensaje...">
+        <button id="chatbot-send">Enviar</button>
+    </div>
+</div>
+
+<script>
+/* ------------------------------------------
+    CHATBOT
+------------------------------------------ */
+const toggle = document.getElementById('chatbot-toggle');
+const chatbot = document.getElementById('chatbot-container');
+toggle.addEventListener('click', () => chatbot.classList.toggle('open'));
+
+const sendBtn = document.getElementById('chatbot-send');
+const chatBody = document.getElementById('chatbot-body');
+const chatInput = document.getElementById('chatbot-input');
+
+sendBtn.addEventListener('click', sendMessage);
+chatInput.addEventListener('keypress', e => { if(e.key==='Enter') sendMessage(); });
+
+function sendMessage() {
+    const text = chatInput.value.trim();
+    if(!text) return;
+    chatBody.innerHTML += `<div class="msg user">${text}</div>`;
+    chatBody.innerHTML += `<div class="msg bot">Gracias por tu mensaje. Pronto te responderemos.</div>`;
+    chatBody.scrollTop = chatBody.scrollHeight;
+    chatInput.value = '';
+}
+
+/* ------------------------------------------
+    CARRUSEL
+------------------------------------------ */
+const carouselImages = document.querySelector('.carousel-images');
+const images = document.querySelectorAll('.carousel-images img');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+let index = 0;
+
+function showImage() {
+    const width = images[0].clientWidth;
+    carouselImages.style.transform = `translateX(${-index * width}px)`;
+}
+
+nextBtn.addEventListener('click', () => {
+    index = (index + 1) % images.length;
+    showImage();
+});
+prevBtn.addEventListener('click', () => {
+    index = (index - 1 + images.length) % images.length;
+    showImage();
+});
+setInterval(() => {
+    index = (index + 1) % images.length;
+    showImage();
+}, 4000);
+
+/* ------------------------------------------
+    BASE DE DATOS COMPLETA
+------------------------------------------ */
+const productos = [
+
+    /* HOMBRES */
+    {nombre: "Camisa Casual Oliva", categoria: "hombres", precio: 349, img: "Camisa Casual Oliva.webp"},
+    {nombre: "Gabardina Larga", categoria: "hombres", precio: 1299, img: "Gabardina Larga.webp"},
+    {nombre: "Cinturón de Cuero", categoria: "hombres", precio: 349, img: "Cinturón de Cuero.webp"},
+    {nombre: "Playera Negra Clásica", categoria: "hombres", precio: 199, img: "Playera Cuello Redondo.webp"},
+    {nombre: "Pantalón Casual Hombre", categoria: "hombres", precio: 449, img: "OIP.webp"},
+    {nombre: "Puffer Jacket Hombre", categoria: "hombres", precio: 599, img: "Puffer Jacket Hombre.webp"},
+
+    /* MUJERES */
+    {nombre: "Vestido de Lentejuelas", categoria: "mujeres", precio: 999, img: "Vestido de Lentejuelas.avif"},
+    {nombre: "Blusa Casual", categoria: "mujeres", precio: 349, img: "blusa1.jpg"},
+    {nombre: "Falda Plisada", categoria: "mujeres", precio: 449, img: "falda1.jpg"},
+    {nombre: "Zapatillas de Tacón", categoria: "mujeres", precio: 899, img: "zapatos1.jpg"},
+
+    /* NIÑOS */
+    {nombre: "Camiseta Básica Niño", categoria: "niños", precio: 199, img: "camiseta_basica_niño.jpg"},
+    {nombre: "Sudadera Infantil", categoria: "niños", precio: 299, img: "sudadera_nino.jpg"},
+    {nombre: "Chamarra Niño", categoria: "niños", precio: 399, img: "chamarra_nino.jpg"},
+
+    /* OFERTAS */
+    {nombre: "Playera Estampada", categoria: "ofertas", precio: 179, img: "playera_nino.webp"},
+    {nombre: "Tenis Blancos", categoria: "ofertas", precio: 399, img: "Zapatillas Blancas Urbanas.png"}
+];
+
+/* ------------------------------------------
+    BUSCADOR (FUNCIONA EN LA MISMA PÁGINA)
+------------------------------------------ */
+const searchInput2 = document.getElementById("searchInput");
+const searchBtn2 = document.getElementById("searchBtn");
+const resultsBox = document.getElementById("search-results");
+
+searchBtn2.addEventListener("click", buscar);
+searchInput2.addEventListener("keypress", e => { if(e.key === "Enter") buscar(); });
+
+function buscar() {
+    const text = searchInput2.value.trim().toLowerCase();
+    resultsBox.innerHTML = "";
+
+    if (text === "") {
+        resultsBox.innerHTML = "<p>Escribe algo para buscar.</p>";
+        return;
+    }
+
+    const resultados = productos.filter(p =>
+        p.nombre.toLowerCase().includes(text) ||
+        p.categoria.toLowerCase().includes(text)
+    );
+
+    if (resultados.length === 0) {
+        resultsBox.innerHTML = `<p>No se encontraron resultados para "${text}".</p>`;
+        return;
+    }
+
+    resultados.forEach(p => {
+        resultsBox.innerHTML += `
+            <div class="result-item">
+                <img src="${p.img}" width="150">
+                <h3>${p.nombre}</h3>
+                <p>Categoría: ${p.categoria}</p>
+                <p><strong>$${p.precio}.00 MXN</strong></p>
+            </div>
+        `;
+    });
+}
+</script>
+
+<footer>
+    <p>© 2025 NIVA. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
